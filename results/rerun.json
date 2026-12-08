@@ -1,0 +1,26 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv, CPython 3.12.13, numpy 2.1.3 per uv.lock), no new build; python -B -I (no bytecode written, user site and PYTHON* variables ignored); caveat: -I also ignored PYTHONPYCACHEPREFIX, so the existing src/__pycache__ files (checked against source mtime) may have been read",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=/nonexistent-pycache ./environment/.venv/bin/python -B -I ./scripts/run_extension.py ./results/rerun-extension (exit 0, 18.4 s)"
+ ],
+ "original": "results/extension",
+ "rerun_dir": "results/rerun-extension",
+ "methods_rerun": [
+  "LRU",
+  "Hawkeye",
+  "Hawkeye no-PC control"
+ ],
+ "compared": [
+  "results.json every field (389 leaf values, 40 rows)",
+  "progress.jsonl bytes"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "all fields": 0
+ },
+ "matched": true,
+ "differences": []
+}

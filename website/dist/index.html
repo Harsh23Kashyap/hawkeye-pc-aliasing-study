@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Hawkeye and shared PCs: a cache replacement study</title>
+  <meta name="description" content="What happens to Hawkeye's per-PC prediction when dead scan lines share the hot set's PCs, measured on synthetic traces.">
+  <script type="module" crossorigin src="/hawkeye-pc-aliasing-study/assets/main-CazPDxGv.js"></script>
+  <link rel="stylesheet" crossorigin href="/hawkeye-pc-aliasing-study/assets/main-Dw4LAkor.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="mark"><span class="mark-glyph" aria-hidden="true"></span>Hawkeye and shared PCs</p>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Case bench</a>
+      <a href="#details">Details</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page reads one file, data.json, next to this page; it may be missing or the connection may have dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Does Hawkeye still beat LRU when dead lines share the hot set's PCs?</h1>
+          <p class="lede"><strong>What the paper showed.</strong> Jain and Lin's Hawkeye replays Belady's optimal policy over past accesses (OPTgen) and teaches a predictor, indexed by the load's PC, which lines are worth keeping. On their benchmarks it reduced misses over LRU on average and did not increase them on any workload they evaluated.</p>
+          <p class="lede"><strong>What we measured.</strong> On our synthetic trace, when 25% of never-reused scan accesses come from the hot set's PCs, Hawkeye's gain over LRU falls from 0.304 to 0.135 (mean of 8 trace seeds; the drop appears on 8 of 8).</p>
+          <p class="lede"><strong>Control.</strong> Hawkeye with all PCs folded into one predictor entry has a gain of -0.046 at every alias level, so the PC is where the whole gain comes from on this trace.</p>
+          <p><a class="action" href="#bench">Open the case bench</a></p>
+        </div>
+        <aside class="printout" aria-labelledby="ex-title">
+          <h2 id="ex-title">One saved run</h2>
+          <div id="example"></div>
+        </aside>
+      </section>
+
+      <section id="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: Back to the Future (Jain and Lin, ISCA)</h2>
+        <div class="cols">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Belady's MIN evicts the line used furthest in the future, which is optimal but needs the future. The paper asks whether a cache can learn from what MIN would have done on the past instead.</p>
+            <h3>Method in plain terms</h3>
+            <p>OPTgen keeps, for each sampled set, a record of how many lines were live at each past moment. When a line is reused, OPTgen can say whether MIN would have kept it. Each such decision trains a counter for the PC that loaded the line. New lines from PCs with high counters are inserted as cache-friendly; the rest are evicted first.</p>
+          </div>
+          <div>
+            <h3>What we reproduced, in our own Python</h3>
+            <p>The authors release no code, so we rebuilt LRU, Belady's MIN, OPTgen and Hawkeye in numpy and ran them on synthetic traces (the paper's SPEC traces are not public). On 5 development seeds:</p>
+            <ul>
+              <li>OPTgen and Belady both get 4 of 12 hits on the paper's Figure 6 sequence.</li>
+              <li>OPTgen equals Belady's MIN on 10 of 10 traces.</li>
+              <li>Hawkeye has about 30% fewer misses than LRU on 5 of 5 mixed traces.</li>
+            </ul>
+            <h3>How close we came</h3>
+            <p>We matched the paper's ordering, not its magnitudes. Our cache is small, OPTgen trains on every set instead of a sample, and the traces are synthetic, so the paper's reported miss reductions are not compared.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="study" aria-labelledby="study-h">
+        <h2 id="study-h">Our study: scan lines that borrow the hot set's PCs</h2>
+        <p class="measure">Setup: synthetic traces of 60,000 accesses, a cache of 32 sets by 16 ways, a hot set of 384 lines read over and over, and a 50% never-reused scan. The alias level is the share of scan accesses issued from the hot set's PCs: 0, 0.25, 0.5, 0.75 or 1.0. Each level ran on the same 8 trace seeds, 40 runs in all. Gain is LRU misses minus Hawkeye misses, divided by LRU misses.</p>
+        <figure class="ladder">
+          <figcaption id="ladder-cap">Hawkeye's gain over LRU at each alias level. Grey ticks are the 8 seeds, the blue line joins the means, the ring is the case selected in the bench.</figcaption>
+          <div class="scroll-region" role="region" aria-labelledby="ladder-cap" tabindex="0">
+            <div id="chart"></div>
+          </div>
+        </figure>
+        <div class="cols">
+          <div>
+            <h3>At 25% aliasing: the primary result</h3>
+            <p>The paired drop in gain from alias 0 to 0.25 is 0.169 (95% CI 0.167 to 0.171, n = 8 seeds), above the 0.05 target we registered before the run. It appears on 8 of 8 seeds, ranging from 0.165 to 0.173.</p>
+            <h3>At 25% aliasing: why it happens</h3>
+            <p>OPTgen gives no decision for a line that is never reused, so a shared PC is trained only by its hot reuses and its scan lines get inserted as friendly. The share of scan accesses predicted cache-friendly rises from 0.010 to 0.248, a mean rise of 0.238 against a 0.10 target.</p>
+          </div>
+          <div>
+            <h3>At 0.75 and 1.0 aliasing on our trace: Hawkeye falls below LRU</h3>
+            <p>Mean gain at alias 0, 0.25, 0.5, 0.75 and 1.0 is 0.304, 0.135, 0.031, -0.032 and -0.074, so Hawkeye first has more misses than LRU at alias 0.75; at 1.0 it does on 8 of 8 seeds. The paper reports no workload where Hawkeye loses to LRU. This is a difference in setup: our trace is built to make reused and dead lines share PCs, and we do not sample sets. It does not test the paper's SPEC results.</p>
+            <h3>All alias levels: the no-PC control</h3>
+            <p>With every PC folded into one predictor entry, the gain is -0.046 at every level. LRU has 43,640 to 43,936 misses across the 40 runs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Case bench: pick a saved run and compare</h2>
+        <p class="measure">Each case is one of the 40 saved simulator runs. Choose a trace seed and two alias levels to see both runs' miss counts side by side, then export the comparison. The export carries the data hash and claim ids, and a bundled checker confirms every value against the saved data.</p>
+        <div class="controls">
+          <label>Trace seed <select id="seed"></select></label>
+          <label>Alias level A <select id="alias-a"></select></label>
+          <label>Alias level B <select id="alias-b"></select></label>
+        </div>
+        <div class="scroll-region" role="region" aria-label="Comparison of the two selected runs" tabindex="0">
+          <table id="compare">
+            <caption class="sr-only">Miss counts for the two selected runs</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col" id="col-a">Run A</th><th scope="col" id="col-b">Run B</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="result" class="readout" aria-live="polite"></p>
+        <div class="actions">
+          <button id="export" type="button">Export this comparison</button>
+          <button id="play" type="button">Step run A through the alias levels</button>
+          <button id="pause" type="button">Pause</button>
+          <span>Playback: <span id="playstate">paused</span></span>
+        </div>
+        <p class="note">All traces are synthetic and generated from a seed; the page shows no text written by people or models, so nothing needed redacting.</p>
+      </section>
+
+      <section id="details" aria-labelledby="details-h">
+        <h2 id="details-h">Details</h2>
+        <details>
+          <summary>What was replicated, extended and built</summary>
+          <p><strong>Replicated:</strong> the paper's ordering on our reimplementation (OPTgen equals Belady; Hawkeye beats LRU on mixed traces). <strong>Extended and measured:</strong> how Hawkeye's gain changes as dead scan lines share the hot set's PCs, on 8 seeds at 5 alias levels. <strong>Application:</strong> the case bench above, which reads the 40 saved runs and exports a checked comparison.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>One cache level, no timing, no prefetching. OPTgen trains on every set and advances its clock on every access; the paper samples sets and uses a coarser clock, which could change how fast a shared PC is trained. The traces say nothing about how often real programs share PCs this way. The scan-friendly rate is taken from the producer's rows and was not recomputed by the validator. Novelty was not searched.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>The protocol was sealed before the run. An independent validator recomputed every row gain and summary from the raw miss counts and rejected 8 of 8 planted corruptions. A clean rerun reproduced 389 of 389 result values exactly. The page's data file is built only from validated results and is checked field by field against them.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <!-- slopscan-ignore: ai-vocab --><!-- verbatim paper title -->
+            <li>Jain, A. and Lin, C. Back to the Future: Leveraging Belady's Algorithm for Improved Cache Replacement. ISCA 2016. <a href="https://doi.org/10.1109/isca.2016.17">DOI</a>, <a href="https://www.cs.utexas.edu/~lin/papers/isca16.pdf">author's PDF</a>.</li>
+            <li>Simulator, traces and analysis: our own code, written for this study.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <!-- slopscan-ignore: ai-vocab --><!-- verbatim paper title -->
+    <p>An independent study of Back to the Future: Leveraging Belady's Algorithm for Improved Cache Replacement (Jain and Lin, ISCA 2016); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/hawkeye-pc-aliasing-study">Source and supplied research evidence</a></p></body>
+</html>

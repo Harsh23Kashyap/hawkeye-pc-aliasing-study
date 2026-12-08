@@ -1,0 +1,193 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "When 25% of never-reused scan accesses come from the hot set's PCs, Hawkeye's gain over LRU falls from 0.304 to 0.135 (mean of 8 trace seeds).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/results.json#/mean_gain_by_alias/0.0",
+    "results/extension/results.json#/mean_gain_by_alias/0.25"
+   ],
+   "display_values": [
+    "25%",
+    "0.304",
+    "0.135",
+    "8"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired drop is 0.169 (95% CI 0.167 to 0.171, n = 8 seeds), above the pre-registered 0.05 target.",
+   "label": "actual local execution, independently validated",
+   "evidence": [
+    "results/extension/results.json#/primary_drop_mean",
+    "results/extension/results.json#/primary_ci95_half_width",
+    "results/extension/results.json#/primary_verdict",
+    "results/extension-validation.json",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.169",
+    "95%",
+    "0.167",
+    "0.171",
+    "8",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The drop appears on 8 of 8 seeds, ranging from 0.165 to 0.173.",
+   "label": "actual local execution, independently validated",
+   "evidence": [
+    "results/extension/results.json#/rows",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "8",
+    "0.165",
+    "0.173"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The fraction of scan accesses predicted cache-friendly rises from 0.010 to 0.248, a mean rise of 0.238 against a 0.10 target.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/results.json#/mechanism_scan_friendly_increase_mean",
+    "results/extension/results.json#/rows"
+   ],
+   "display_values": [
+    "0.010",
+    "0.248",
+    "0.238",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Hawkeye with all PCs folded into one predictor entry has a gain over LRU of -0.046 at every alias level.",
+   "label": "actual local execution, independently validated",
+   "evidence": [
+    "results/extension/results.json#/mean_gain_nopc_by_alias",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "-0.046"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "LRU has 43,640 to 43,936 misses across the 40 runs of 60,000 accesses each.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/results.json#/rows"
+   ],
+   "display_values": [
+    "43,640",
+    "43,936",
+    "40",
+    "60,000"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Mean gain over LRU at alias 0, 0.25, 0.5, 0.75 and 1.0 is 0.304, 0.135, 0.031, -0.032 and -0.074, so Hawkeye first has more misses than LRU at alias 0.75.",
+   "label": "actual local execution, independently validated",
+   "evidence": [
+    "results/extension/results.json#/mean_gain_by_alias",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0",
+    "0.25",
+    "0.5",
+    "0.75",
+    "1.0",
+    "0.304",
+    "0.135",
+    "0.031",
+    "-0.032",
+    "-0.074"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At alias 1.0 Hawkeye has more misses than LRU on 8 of 8 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/results.json#/rows"
+   ],
+   "display_values": [
+    "1.0",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun reproduced 389 of 389 result values exactly.",
+   "label": "fresh reproduced",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "389"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The independent validator rejected 8 of 8 planted corruptions.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "8"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "On 5 development seeds, OPTgen and Belady both get 4 of 12 hits on the paper's Figure 6 sequence, and OPTgen equals Belady's MIN on 10 of 10 traces.",
+   "label": "actual local execution (baseline)",
+   "evidence": [
+    "results/baseline/baseline.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "5",
+    "4",
+    "12",
+    "6",
+    "10"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "On the development seeds Hawkeye has about 30% fewer misses than LRU on 5 of 5 mixed traces.",
+   "label": "actual local execution (baseline)",
+   "evidence": [
+    "results/baseline/baseline.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "30%",
+    "5"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Traces are synthetic: 60,000 accesses, a cache of 32 sets by 16 ways, a hot set of 384 lines and a 50% never-reused scan.",
+   "label": "setup",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "60,000",
+    "32",
+    "16",
+    "384",
+    "50%"
+   ]
+  }
+ ]
+}

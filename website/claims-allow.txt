@@ -1,0 +1,4 @@
+# Structural numbers: the paper year in citations and the footer, the 404 status, license versions
+2016
+404
+4.0

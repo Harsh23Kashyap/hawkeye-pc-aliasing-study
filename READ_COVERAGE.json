@@ -1,0 +1,78 @@
+{
+ "paper": {
+  "note": "slopscan-ignore: ai-vocab",
+  "title": "Back to the Future: Leveraging Belady's Algorithm for Improved Cache Replacement",
+  "version": "ISCA 2016, DOI 10.1109/isca.2016.17 (author-hosted PDF)",
+  "url": "https://www.cs.utexas.edu/~lin/papers/isca16.pdf",
+  "pdf_sha256": "502494062295c0918278fd1d452fcf1941f41acecc03e8b08c907e3789b38f4c"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3 Our Solution (3.1 OPTgen, 3.2 Reducing the Size of OPTgen, 3.3 The Hawkeye Predictor, 3.4 Cache Replacement)",
+  "4.1 Methodology",
+  "4.2 Comparison with Other Policies",
+  "4.3 Analysis of Hawkeye's Performance",
+  "5 Conclusions"
+ ],
+ "pages_total": 12,
+ "pages_read": 10,
+ "pages_skimmed": 2,
+ "figures_total": 18,
+ "figures_inspected": [
+  "Figure 1 (text)",
+  "Figure 2 (page image)",
+  "Figure 3 (page image)",
+  "Figure 4 (text)",
+  "Figure 5 (text)",
+  "Figure 6 (page image)",
+  "Figure 7 (text)",
+  "Figure 8 (text)",
+  "Figure 9 (text)",
+  "Figure 10 (text)",
+  "Figure 11 (text)",
+  "Figure 12 (text)",
+  "Figure 13 (page image)",
+  "Figure 14 (page image)",
+  "Figure 15 (page image)",
+  "Figure 16 (text)",
+  "Figure 17 (text)",
+  "Figure 18 (text)",
+  "Table 1 (text)",
+  "Table 2 (text)",
+  "Table 3 (text)",
+  "Table 4 (text)"
+ ],
+ "pages_skimmed_list": [
+  {
+   "pages": "3",
+   "what": "2 Related Work, skimmed"
+  },
+  {
+   "pages": "12",
+   "what": "references, skimmed (page 11 holds the conclusion and the first references)"
+  }
+ ],
+ "code": {
+  "repo": "none released with the paper; reimplementation planned from Section 3",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "https://github.com/ChampSim/ChampSim",
+   "reason": "Apache-2.0 C++ simulator; its replacement folder has no Hawkeye policy and a compile-from-source toolchain is out of scope"
+  },
+  {
+   "path": "SPEC CPU2006 traces",
+   "reason": "licensed, not public; replaced by synthetic traces"
+  }
+ ],
+ "open_questions": [
+  "Figure 2 numbers are read off the plot (about 58, 23, 10, 6 and 5 percent error for 1x to 16x, LRU about 40 percent); the paper gives no table",
+  "Hawkeye's exact PC hash and sampler set selection are not specified beyond '13-bit hashed PC' and '64 randomly chosen sets'",
+  "Whether OPTgen's 8x window is counted per set in accesses to that set (Section 3.1 says yes) or globally"
+ ]
+}

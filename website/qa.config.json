@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["hawkeye-alias-bench"],
+  "steps": [
+    {"name": "choose seed 1003", "actions": [{"select": ["#seed", "1003"]}], "expect": [{"text": ["#result", "Seed 1003"]}]},
+    {"name": "set run A to alias 1.0", "actions": [{"select": ["#alias-a", "1"]}], "expect": [{"text": ["#col-a", "alias 1.0"]}, {"text": ["#result", "more misses than LRU"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#details details:nth-of-type(2) summary"}], "expect": [{"visible": "#details details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

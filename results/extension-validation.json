@@ -1,0 +1,210 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/results.json": "7f9ea9fcee78ece1e9d26378b4811536402e431dd421606b04f8cdde4438e9dc",
+  "results/extension/progress.jsonl": "4ffca5c3fbcf0ea004ddb5b366c3e66e41335be95ce76190c06d955c1ee2cffa",
+  "PROTOCOL.md": "2cb62cbd89f99135105c12498074896cba84b7370f7c602928acb77d7ea9234b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort matches protocol",
+   "ok": true,
+   "detail": "[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007]"
+  },
+  {
+   "name": "alias levels match protocol",
+   "ok": true,
+   "detail": "[0.0, 0.25, 0.5, 0.75, 1.0]"
+  },
+  {
+   "name": "40 rows, seed-major alias-minor order, no duplicates",
+   "ok": true,
+   "detail": "40 rows"
+  },
+  {
+   "name": "progress.jsonl equals results rows, same order",
+   "ok": true,
+   "detail": "40 progress lines"
+  },
+  {
+   "name": "counts are integers, accesses 60000, misses within 0..accesses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "row gains recomputed from miss counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "LRU misses identical across alias per seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-PC misses identical across alias per seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_drop_mean",
+   "ok": true,
+   "detail": "0.169165"
+  },
+  {
+   "name": "primary_drop_sd",
+   "ok": true,
+   "detail": "0.002650"
+  },
+  {
+   "name": "primary_ci95_half_width",
+   "ok": true,
+   "detail": "0.002216"
+  },
+  {
+   "name": "primary_verdict",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "discordant-pair floor (at least 6 of 8 same direction)",
+   "ok": true,
+   "detail": "8 of 8"
+  },
+  {
+   "name": "mechanism mean",
+   "ok": true,
+   "detail": "0.238291"
+  },
+  {
+   "name": "mechanism_check_pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_gain_by_alias",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_gain_nopc_by_alias",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal hashes recomputed (8 files)",
+   "ok": true,
+   "detail": "8 of 8 match"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two rows",
+   "rejected": true,
+   "failed_checks": [
+    "40 rows, seed-major alias-minor order, no duplicates",
+    "progress.jsonl equals results rows, same order"
+   ]
+  },
+  {
+   "name": "change one Hawkeye miss count",
+   "rejected": true,
+   "failed_checks": [
+    "row gains recomputed from miss counts",
+    "mean_gain_by_alias"
+   ]
+  },
+  {
+   "name": "change a miss count and its row gain together",
+   "rejected": true,
+   "failed_checks": [
+    "primary_drop_mean",
+    "primary_drop_sd",
+    "primary_ci95_half_width",
+    "mean_gain_by_alias"
+   ]
+  },
+  {
+   "name": "drop one row",
+   "rejected": true,
+   "failed_checks": [
+    "40 rows, seed-major alias-minor order, no duplicates",
+    "all seed by alias cells present"
+   ]
+  },
+  {
+   "name": "replace a cohort seed with 999",
+   "rejected": true,
+   "failed_checks": [
+    "40 rows, seed-major alias-minor order, no duplicates",
+    "all seed by alias cells present"
+   ]
+  },
+  {
+   "name": "flip primary verdict label",
+   "rejected": true,
+   "failed_checks": [
+    "primary_verdict"
+   ]
+  },
+  {
+   "name": "swap alias labels of two rows",
+   "rejected": true,
+   "failed_checks": [
+    "40 rows, seed-major alias-minor order, no duplicates",
+    "primary_drop_mean",
+    "primary_drop_sd",
+    "primary_ci95_half_width",
+    "primary_verdict",
+    "mechanism mean",
+    "mean_gain_by_alias"
+   ]
+  },
+  {
+   "name": "flip mechanism pass flag",
+   "rejected": true,
+   "failed_checks": [
+    "mechanism_check_pass"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.1691647820416255,
+  "primary_sd": 0.002649779801839309,
+  "primary_ci95": [
+   0.16694915867395174,
+   0.17138040540929925
+  ],
+  "primary_verdict": "supported",
+  "seeds_same_direction": "8 of 8",
+  "per_seed_drop": {
+   "1000": 0.16822600937893173,
+   "1001": 0.17329752367079387,
+   "1002": 0.16609843717822573,
+   "1003": 0.16522396262709538,
+   "1004": 0.17140513942044833,
+   "1005": 0.17005041246562788,
+   "1006": 0.1691795351383408,
+   "1007": 0.16983723645354026
+  },
+  "mechanism_scan_friendly_increase_mean": 0.23829115521272712,
+  "mechanism_check_pass": true,
+  "mean_gain_by_alias": {
+   "0.0": 0.3039942863375435,
+   "0.25": 0.134829504295918,
+   "0.5": 0.03100833630275566,
+   "0.75": -0.031536397993591224,
+   "1.0": -0.07397441961868882
+  },
+  "mean_gain_nopc_by_alias": {
+   "0.0": -0.046052717025231664,
+   "0.25": -0.046052717025231664,
+   "0.5": -0.046052717025231664,
+   "0.75": -0.046052717025231664,
+   "1.0": -0.046052717025231664
+  },
+  "first_alias_hawkeye_worse_than_lru": 0.75
+ },
+ "scope": "synthetic traces of PROTOCOL.md only; scan_friendly_rate is taken as reported per row and not recomputed"
+}

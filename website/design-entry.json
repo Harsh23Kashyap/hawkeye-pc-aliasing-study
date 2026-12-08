@@ -1,0 +1,9 @@
+{
+ "slug": "hawkeye-pc-aliasing-study",
+ "institution": "The University of Texas at Austin",
+ "area": "computer architecture: cache replacement",
+ "accent": "#0a3bff",
+ "type_pairing": "Seravek headings / Charter text / Menlo figures",
+ "archetype": "set-occupancy split: question and paper result on the left, a 16-way cache set drawing on the right, one case bench below",
+ "signature": "alias ladder: Hawkeye's gain over LRU at 5 PC-alias levels, 8 seed ticks per level, LRU as the zero floor"
+}
