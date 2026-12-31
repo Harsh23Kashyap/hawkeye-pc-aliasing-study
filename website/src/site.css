@@ -24,7 +24,7 @@ nav a { color: var(--ink); padding: 0.5rem 0; display: inline-block; min-height:
 a { color: var(--accent); text-underline-offset: 3px; }
 
 h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.15; }
-h1 { font-size: min(2.5rem, 16vw); margin: 0 0 1.5rem; max-width: 22ch; }
+h1 { font-size: min(2.5rem, 16vw); margin: 0 0 1.5rem; max-width: 22ch; overflow-wrap: anywhere; }
 h2 { font-size: min(2rem, 13vw); margin: 0 0 1rem; }
 h3 { font-size: min(1.25rem, 12vw); margin: 1.5rem 0 0.5rem; }
 section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
